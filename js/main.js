@@ -111,3 +111,9 @@ document.querySelectorAll('img[loading="lazy"]').forEach((img) => {
     if (e.key === 'ArrowRight') show(i + 1);
   });
 })();
+
+// Un video alla volta: quando ne parte uno, gli altri vanno in pausa
+(() => {
+  const videos = [...document.querySelectorAll('video')];
+  videos.forEach((v) => v.addEventListener('play', () => videos.forEach((o) => { if (o !== v) o.pause(); })));
+})();
